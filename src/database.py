@@ -1,26 +1,32 @@
 import sqlite3
+from contextlib import closing
 
 from src.cliente import Cliente
+
+
+def inicializar_banco(banco):
+    """Cria a tabela de clientes caso ela ainda não exista."""
+
+    with closing(sqlite3.connect(banco)) as conexao:
+        with conexao:
+            conexao.execute("""
+                CREATE TABLE IF NOT EXISTS clientes (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nome TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    telefone TEXT NOT NULL
+                )
+            """)
 
 
 def cadastrar_cliente(cliente: Cliente, banco):
     """Cadastra um cliente no banco de dados."""
 
-    conexao = sqlite3.connect(banco)
+    inicializar_banco(banco)
 
-    conexao.execute("""
-        CREATE TABLE IF NOT EXISTS clientes (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            nome TEXT NOT NULL,
-            email TEXT NOT NULL,
-            telefone TEXT NOT NULL
-        )
-    """)
-
-    conexao.execute("""
-        INSERT INTO clientes (nome, email, telefone)
-        VALUES (?, ?, ?)
-    """, (cliente.nome, cliente.email, cliente.telefone))
-
-    conexao.commit()
-    conexao.close()
+    with closing(sqlite3.connect(banco)) as conexao:
+        with conexao:
+            conexao.execute("""
+                INSERT INTO clientes (nome, email, telefone)
+                VALUES (?, ?, ?)
+            """, (cliente.nome, cliente.email, cliente.telefone))
