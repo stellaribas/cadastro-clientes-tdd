@@ -16,6 +16,18 @@ def exibir_menu():
     print("0 - Sair")
 
 
+def exibir_cliente(cliente):
+    """Exibe os dados de um cliente."""
+
+    id_cliente, nome, email, telefone = cliente
+
+    print(f"ID: {id_cliente}")
+    print(f"Nome: {nome}")
+    print(f"E-mail: {email}")
+    print(f"Telefone: {telefone}")
+    print("------------------------------------")
+
+
 def executar_sistema(banco):
     """Executa a interface interativa do sistema."""
 
@@ -47,11 +59,7 @@ def executar_sistema(banco):
 
             else:
                 for cliente in clientes:
-                    print(f"ID: {cliente[0]}")
-                    print(f"Nome: {cliente[1]}")
-                    print(f"E-mail: {cliente[2]}")
-                    print(f"Telefone: {cliente[3]}")
-                    print("------------------------------------")
+                    exibir_cliente(cliente)
 
         elif opcao == "0":
             print("Encerrando o sistema...")
