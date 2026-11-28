@@ -85,4 +85,14 @@ def atualizar_cliente(id_cliente: int, cliente: Cliente, banco):
 
 def excluir_cliente(id_cliente: int, banco):
     """Exclui um cliente pelo seu identificador."""
-    raise NotImplementedError
+
+    inicializar_banco(banco)
+
+    with closing(sqlite3.connect(banco)) as conexao:
+        with conexao:
+            cursor = conexao.execute("""
+                DELETE FROM clientes
+                WHERE id = ?
+            """, (id_cliente,))
+
+            return cursor.rowcount > 0
