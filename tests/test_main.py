@@ -1,5 +1,6 @@
 from src.main import exibir_menu, executar_sistema
-from src.database import listar_clientes
+from src.cliente import Cliente
+from src.database import cadastrar_cliente, listar_clientes
 
 
 def test_exibir_menu(capsys):
@@ -53,3 +54,60 @@ def test_cadastrar_cliente_interface(monkeypatch, capsys, tmp_path):
     assert listar_clientes(banco) == [
         (1, "Ana Souza", "ana@email.com", "73999999999")
     ]
+
+
+def test_listar_clientes_interface(monkeypatch, capsys, tmp_path):
+    banco = tmp_path / "teste.db"
+
+    cliente1 = Cliente(
+        nome="Ana Souza",
+        email="ana@email.com",
+        telefone="73999999999"
+    )
+
+    cliente2 = Cliente(
+        nome="João Silva",
+        email="joao@email.com",
+        telefone="73988888888"
+    )
+
+    cadastrar_cliente(cliente1, banco)
+    cadastrar_cliente(cliente2, banco)
+
+    entradas = iter(["2", "0"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda mensagem: next(entradas)
+    )
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "ID: 1" in saida
+    assert "Nome: Ana Souza" in saida
+    assert "E-mail: ana@email.com" in saida
+    assert "Telefone: 73999999999" in saida
+
+    assert "ID: 2" in saida
+    assert "Nome: João Silva" in saida
+    assert "E-mail: joao@email.com" in saida
+    assert "Telefone: 73988888888" in saida
+
+
+def test_listar_clientes_interface_banco_vazio(monkeypatch, capsys, tmp_path):
+    banco = tmp_path / "teste.db"
+
+    entradas = iter(["2", "0"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda mensagem: next(entradas)
+    )
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "Nenhum cliente cadastrado." in saida
