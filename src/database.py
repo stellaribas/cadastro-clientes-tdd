@@ -30,3 +30,8 @@ def cadastrar_cliente(cliente: Cliente, banco):
                 INSERT INTO clientes (nome, email, telefone)
                 VALUES (?, ?, ?)
             """, (cliente.nome, cliente.email, cliente.telefone))
+
+
+def listar_clientes(banco):
+    """Retorna todos os clientes cadastrados no banco de dados."""
+    pass
