@@ -1,5 +1,5 @@
 from src.cliente import Cliente
-from src.database import cadastrar_cliente
+from src.database import cadastrar_cliente, listar_clientes
 
 
 def exibir_menu():
@@ -36,6 +36,22 @@ def executar_sistema(banco):
             cadastrar_cliente(cliente, banco)
 
             print("Cliente cadastrado com sucesso!")
+
+        elif opcao == "2":
+            print("\n--- Lista de clientes ---")
+
+            clientes = listar_clientes(banco)
+
+            if not clientes:
+                print("Nenhum cliente cadastrado.")
+
+            else:
+                for cliente in clientes:
+                    print(f"ID: {cliente[0]}")
+                    print(f"Nome: {cliente[1]}")
+                    print(f"E-mail: {cliente[2]}")
+                    print(f"Telefone: {cliente[3]}")
+                    print("------------------------------------")
 
         elif opcao == "0":
             print("Encerrando o sistema...")
