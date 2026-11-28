@@ -49,4 +49,14 @@ def listar_clientes(banco):
 
 def buscar_cliente(id_cliente: int, banco):
     """Busca um cliente pelo seu identificador."""
-    raise NotImplementedError
+
+    inicializar_banco(banco)
+
+    with closing(sqlite3.connect(banco)) as conexao:
+        cliente = conexao.execute("""
+            SELECT id, nome, email, telefone
+            FROM clientes
+            WHERE id = ?
+        """, (id_cliente,)).fetchone()
+
+    return cliente
