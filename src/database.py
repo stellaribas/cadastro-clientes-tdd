@@ -64,4 +64,20 @@ def buscar_cliente(id_cliente: int, banco):
 
 def atualizar_cliente(id_cliente: int, cliente: Cliente, banco):
     """Atualiza os dados de um cliente cadastrado."""
-    raise NotImplementedError
+
+    inicializar_banco(banco)
+
+    with closing(sqlite3.connect(banco)) as conexao:
+        with conexao:
+            cursor = conexao.execute("""
+                UPDATE clientes
+                SET nome = ?, email = ?, telefone = ?
+                WHERE id = ?
+            """, (
+                cliente.nome,
+                cliente.email,
+                cliente.telefone,
+                id_cliente
+            ))
+
+            return cursor.rowcount > 0
