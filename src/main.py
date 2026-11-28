@@ -1,3 +1,7 @@
+from src.cliente import Cliente
+from src.database import cadastrar_cliente
+
+
 def exibir_menu():
     """Exibe o menu principal do sistema."""
 
@@ -20,6 +24,19 @@ def executar_sistema(banco):
 
         opcao = input("\nEscolha uma opção: ")
 
-        if opcao == "0":
+        if opcao == "1":
+            print("\n--- Cadastro de cliente ---")
+
+            nome = input("Nome: ")
+            email = input("E-mail: ")
+            telefone = input("Telefone: ")
+
+            cliente = Cliente(nome, email, telefone)
+
+            cadastrar_cliente(cliente, banco)
+
+            print("Cliente cadastrado com sucesso!")
+
+        elif opcao == "0":
             print("Encerrando o sistema...")
             break
