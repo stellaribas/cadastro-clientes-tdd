@@ -111,3 +111,66 @@ def test_listar_clientes_interface_banco_vazio(monkeypatch, capsys, tmp_path):
     saida = capsys.readouterr().out
 
     assert "Nenhum cliente cadastrado." in saida
+
+
+def test_buscar_cliente_interface(monkeypatch, capsys, tmp_path):
+    banco = tmp_path / "teste.db"
+
+    cliente1 = Cliente(
+        nome="Ana Souza",
+        email="ana@email.com",
+        telefone="73999999999"
+    )
+
+    cliente2 = Cliente(
+        nome="João Silva",
+        email="joao@email.com",
+        telefone="73988888888"
+    )
+
+    cadastrar_cliente(cliente1, banco)
+    cadastrar_cliente(cliente2, banco)
+
+    entradas = iter(["3", "2", "0"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda mensagem: next(entradas)
+    )
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "ID: 2" in saida
+    assert "Nome: João Silva" in saida
+    assert "E-mail: joao@email.com" in saida
+    assert "Telefone: 73988888888" in saida
+
+    assert "Nome: Ana Souza" not in saida
+
+
+def test_buscar_cliente_inexistente_interface(monkeypatch, capsys, tmp_path):
+    banco = tmp_path / "teste.db"
+
+    cliente = Cliente(
+        nome="Ana Souza",
+        email="ana@email.com",
+        telefone="73999999999"
+    )
+
+    cadastrar_cliente(cliente, banco)
+
+    entradas = iter(["3", "999", "0"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda mensagem: next(entradas)
+    )
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "Cliente não encontrado." in saida
+    assert "Nome: Ana Souza" not in saida
