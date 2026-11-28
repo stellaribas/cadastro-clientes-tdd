@@ -2,7 +2,8 @@ from src.cliente import Cliente
 from src.database import (
     cadastrar_cliente,
     listar_clientes,
-    buscar_cliente
+    buscar_cliente,
+    atualizar_cliente
 )
 
 
@@ -77,6 +78,33 @@ def executar_sistema(banco):
 
             else:
                 exibir_cliente(cliente)
+
+        elif opcao == "4":
+            print("\n--- Atualização de cliente ---")
+
+            id_cliente = int(input("Informe o ID do cliente: "))
+
+            cliente = buscar_cliente(id_cliente, banco)
+
+            if cliente is None:
+                print("Cliente não encontrado.")
+
+            else:
+                nome = input("Novo nome: ")
+                email = input("Novo e-mail: ")
+                telefone = input("Novo telefone: ")
+
+                novos_dados = Cliente(nome, email, telefone)
+
+                resultado = atualizar_cliente(
+                    id_cliente, novos_dados, banco
+                )
+
+                if resultado:
+                    print("Cliente atualizado com sucesso!")
+
+                else:
+                    print("Cliente não encontrado.")
 
         elif opcao == "0":
             print("Encerrando o sistema...")
