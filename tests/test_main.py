@@ -1,0 +1,27 @@
+from src.main import exibir_menu, executar_sistema
+
+
+def test_exibir_menu(capsys):
+    exibir_menu()
+
+    saida = capsys.readouterr().out
+
+    assert "SISTEMA DE CADASTRO DE CLIENTES" in saida
+    assert "1 - Cadastrar cliente" in saida
+    assert "2 - Listar clientes" in saida
+    assert "3 - Buscar cliente" in saida
+    assert "4 - Atualizar cliente" in saida
+    assert "5 - Excluir cliente" in saida
+    assert "0 - Sair" in saida
+
+
+def test_encerrar_sistema(monkeypatch, capsys, tmp_path):
+    banco = tmp_path / "teste.db"
+
+    monkeypatch.setattr("builtins.input", lambda mensagem: "0")
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "Encerrando o sistema..." in saida
