@@ -81,3 +81,8 @@ def atualizar_cliente(id_cliente: int, cliente: Cliente, banco):
             ))
 
             return cursor.rowcount > 0
+
+
+def excluir_cliente(id_cliente: int, banco):
+    """Exclui um cliente pelo seu identificador."""
+    raise NotImplementedError
