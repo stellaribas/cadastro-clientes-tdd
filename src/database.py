@@ -60,3 +60,8 @@ def buscar_cliente(id_cliente: int, banco):
         """, (id_cliente,)).fetchone()
 
     return cliente
+
+
+def atualizar_cliente(id_cliente: int, cliente: Cliente, banco):
+    """Atualiza os dados de um cliente cadastrado."""
+    raise NotImplementedError
