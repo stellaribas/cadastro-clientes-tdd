@@ -45,3 +45,8 @@ def listar_clientes(banco):
         """).fetchall()
 
     return clientes
+
+
+def buscar_cliente(id_cliente: int, banco):
+    """Busca um cliente pelo seu identificador."""
+    raise NotImplementedError

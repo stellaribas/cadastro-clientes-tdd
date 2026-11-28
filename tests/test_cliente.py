@@ -1,7 +1,7 @@
 import sqlite3
 
 from src.cliente import Cliente
-from src.database import cadastrar_cliente, listar_clientes
+from src.database import cadastrar_cliente, listar_clientes, buscar_cliente
 
 def test_cadastrar_cliente():
     cliente = Cliente(
@@ -75,3 +75,44 @@ def test_listar_clientes_banco_vazio(tmp_path):
     clientes = listar_clientes(banco)
 
     assert clientes == []
+
+
+def test_buscar_cliente(tmp_path):
+    banco = tmp_path / "teste.db"
+
+    cliente1 = Cliente(
+        nome="Ana Souza",
+        email="ana@email.com",
+        telefone="73999999999"
+    )
+
+    cliente2 = Cliente(
+        nome="João Silva",
+        email="joao@email.com",
+        telefone="73988888888"
+    )
+
+    cadastrar_cliente(cliente1, banco)
+    cadastrar_cliente(cliente2, banco)
+
+    resultado = buscar_cliente(2, banco)
+
+    assert resultado == (
+        2, "João Silva", "joao@email.com", "73988888888"
+    )
+
+
+def test_buscar_cliente_inexistente(tmp_path):
+    banco = tmp_path / "teste.db"
+
+    cliente = Cliente(
+        nome="Ana Souza",
+        email="ana@email.com",
+        telefone="73999999999"
+    )
+
+    cadastrar_cliente(cliente, banco)
+
+    resultado = buscar_cliente(999, banco)
+
+    assert resultado is None
