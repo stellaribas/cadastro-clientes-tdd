@@ -1,5 +1,9 @@
 from src.cliente import Cliente
-from src.database import cadastrar_cliente, listar_clientes
+from src.database import (
+    cadastrar_cliente,
+    listar_clientes,
+    buscar_cliente
+)
 
 
 def exibir_menu():
@@ -60,6 +64,19 @@ def executar_sistema(banco):
             else:
                 for cliente in clientes:
                     exibir_cliente(cliente)
+
+        elif opcao == "3":
+            print("\n--- Busca de cliente ---")
+
+            id_cliente = int(input("Informe o ID do cliente: "))
+
+            cliente = buscar_cliente(id_cliente, banco)
+
+            if cliente is None:
+                print("Cliente não encontrado.")
+
+            else:
+                exibir_cliente(cliente)
 
         elif opcao == "0":
             print("Encerrando o sistema...")
