@@ -245,3 +245,72 @@ def test_atualizar_cliente_inexistente_interface(
     assert listar_clientes(banco) == [
         (1, "Ana Souza", "ana@email.com", "73999999999")
     ]
+
+
+def test_excluir_cliente_interface(monkeypatch, capsys, tmp_path):
+    banco = tmp_path / "teste.db"
+
+    cliente1 = Cliente(
+        nome="Ana Souza",
+        email="ana@email.com",
+        telefone="73999999999"
+    )
+
+    cliente2 = Cliente(
+        nome="João Silva",
+        email="joao@email.com",
+        telefone="73988888888"
+    )
+
+    cadastrar_cliente(cliente1, banco)
+    cadastrar_cliente(cliente2, banco)
+
+    entradas = iter(["5", "2", "0"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda mensagem: next(entradas)
+    )
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "Cliente excluído com sucesso!" in saida
+
+    assert buscar_cliente(2, banco) is None
+
+    assert listar_clientes(banco) == [
+        (1, "Ana Souza", "ana@email.com", "73999999999")
+    ]
+
+
+def test_excluir_cliente_inexistente_interface(
+    monkeypatch, capsys, tmp_path
+):
+    banco = tmp_path / "teste.db"
+
+    cliente = Cliente(
+        nome="Ana Souza",
+        email="ana@email.com",
+        telefone="73999999999"
+    )
+
+    cadastrar_cliente(cliente, banco)
+
+    entradas = iter(["5", "999", "0"])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda mensagem: next(entradas)
+    )
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "Cliente não encontrado." in saida
+
+    assert listar_clientes(banco) == [
+        (1, "Ana Souza", "ana@email.com", "73999999999")
+    ]
