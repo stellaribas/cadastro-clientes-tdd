@@ -1,4 +1,5 @@
 from src.main import exibir_menu, executar_sistema
+from src.database import listar_clientes
 
 
 def test_exibir_menu(capsys):
@@ -25,3 +26,30 @@ def test_encerrar_sistema(monkeypatch, capsys, tmp_path):
     saida = capsys.readouterr().out
 
     assert "Encerrando o sistema..." in saida
+
+
+def test_cadastrar_cliente_interface(monkeypatch, capsys, tmp_path):
+    banco = tmp_path / "teste.db"
+
+    entradas = iter([
+        "1",
+        "Ana Souza",
+        "ana@email.com",
+        "73999999999",
+        "0"
+    ])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda mensagem: next(entradas)
+    )
+
+    executar_sistema(banco)
+
+    saida = capsys.readouterr().out
+
+    assert "Cliente cadastrado com sucesso!" in saida
+
+    assert listar_clientes(banco) == [
+        (1, "Ana Souza", "ana@email.com", "73999999999")
+    ]
