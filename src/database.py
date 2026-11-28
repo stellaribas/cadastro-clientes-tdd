@@ -34,4 +34,14 @@ def cadastrar_cliente(cliente: Cliente, banco):
 
 def listar_clientes(banco):
     """Retorna todos os clientes cadastrados no banco de dados."""
-    pass
+
+    inicializar_banco(banco)
+
+    with closing(sqlite3.connect(banco)) as conexao:
+        clientes = conexao.execute("""
+            SELECT id, nome, email, telefone
+            FROM clientes
+            ORDER BY id
+        """).fetchall()
+
+    return clientes
