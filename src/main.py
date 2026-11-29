@@ -1,3 +1,10 @@
+"""
+Módulo responsável pela interface interativa do sistema.
+
+Disponibiliza um menu pelo terminal para realizar operações
+de CRUD e validação das entradas fornecidas pelo usuário.
+"""
+
 from pathlib import Path
 from src.cliente import Cliente
 from src.database import (
@@ -24,7 +31,13 @@ def exibir_menu():
 
 
 def exibir_cliente(cliente):
-    """Exibe os dados de um cliente."""
+    """
+    Exibe os dados de um cliente no terminal.
+
+    Args:
+        cliente (tuple): Tupla contendo ID, nome,
+        e-mail e telefone do cliente.
+    """
 
     id_cliente, nome, email, telefone = cliente
 
@@ -36,7 +49,13 @@ def exibir_cliente(cliente):
 
 
 def solicitar_id():
-    """Solicita e valida o identificador de um cliente."""
+    """
+    Solicita e valida o identificador de um cliente.
+
+    Returns:
+        int ou None: ID inteiro positivo informado pelo
+        usuário ou None caso a entrada seja inválida.
+    """
 
     try:
         id_cliente = int(input("Informe o ID do cliente: "))
@@ -53,7 +72,18 @@ def solicitar_id():
 
 
 def solicitar_dados_cliente(atualizacao=False):
-    """Solicita e valida os dados de um cliente."""
+    """
+    Solicita e valida os dados de um cliente.
+
+    Args:
+        atualizacao (bool): Indica se os dados serão
+        utilizados para atualizar um cliente existente.
+        O valor padrão é False.
+
+    Returns:
+        Cliente ou None: Objeto com os dados informados
+        ou None caso algum campo obrigatório esteja vazio.
+    """
 
     if atualizacao:
         nome = input("Novo nome: ").strip()
@@ -73,7 +103,12 @@ def solicitar_dados_cliente(atualizacao=False):
 
 
 def cadastrar_cliente_interface(banco):
-    """Realiza o cadastro de um cliente pela interface."""
+    """
+    Realiza o cadastro de um cliente pela interface.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     print("\n--- Cadastro de cliente ---")
 
@@ -88,7 +123,12 @@ def cadastrar_cliente_interface(banco):
 
 
 def listar_clientes_interface(banco):
-    """Exibe os clientes cadastrados pela interface."""
+    """
+    Exibe os clientes cadastrados pela interface.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     print("\n--- Lista de clientes ---")
 
@@ -103,7 +143,12 @@ def listar_clientes_interface(banco):
 
 
 def buscar_cliente_interface(banco):
-    """Realiza a busca de um cliente pela interface."""
+    """
+    Realiza a busca de um cliente pela interface.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     print("\n--- Busca de cliente ---")
 
@@ -122,7 +167,12 @@ def buscar_cliente_interface(banco):
 
 
 def atualizar_cliente_interface(banco):
-    """Realiza a atualização de um cliente pela interface."""
+    """
+    Realiza a atualização de um cliente pela interface.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     print("\n--- Atualização de cliente ---")
 
@@ -154,7 +204,12 @@ def atualizar_cliente_interface(banco):
 
 
 def excluir_cliente_interface(banco):
-    """Realiza a exclusão de um cliente pela interface."""
+    """
+    Realiza a exclusão de um cliente pela interface.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     print("\n--- Exclusão de cliente ---")
 
@@ -173,7 +228,15 @@ def excluir_cliente_interface(banco):
 
 
 def executar_sistema(banco):
-    """Executa a interface interativa do sistema."""
+    """
+    Executa a interface interativa do sistema.
+
+    Exibe o menu principal continuamente até que o
+    usuário escolha a opção de encerramento.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     while True:
         exibir_menu()

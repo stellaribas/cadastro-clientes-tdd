@@ -1,3 +1,10 @@
+"""
+Módulo responsável pela persistência dos dados dos clientes.
+
+Utiliza SQLite para realizar as operações de cadastro,
+listagem, busca, atualização e exclusão de clientes.
+"""
+
 import sqlite3
 from contextlib import closing
 
@@ -5,7 +12,12 @@ from src.cliente import Cliente
 
 
 def inicializar_banco(banco):
-    """Cria a tabela de clientes caso ela ainda não exista."""
+    """
+    Cria a tabela de clientes caso ela ainda não exista.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     with closing(sqlite3.connect(banco)) as conexao:
         with conexao:
@@ -20,7 +32,13 @@ def inicializar_banco(banco):
 
 
 def cadastrar_cliente(cliente: Cliente, banco):
-    """Cadastra um cliente no banco de dados."""
+    """
+    Cadastra um cliente no banco de dados.
+
+    Args:
+        cliente (Cliente): Cliente que será cadastrado.
+        banco: Caminho do arquivo do banco de dados SQLite.
+    """
 
     inicializar_banco(banco)
 
@@ -33,7 +51,17 @@ def cadastrar_cliente(cliente: Cliente, banco):
 
 
 def listar_clientes(banco):
-    """Retorna todos os clientes cadastrados no banco de dados."""
+    """
+    Retorna todos os clientes cadastrados no banco de dados.
+
+    Args:
+        banco: Caminho do arquivo do banco de dados SQLite.
+
+    Returns:
+        list: Lista de tuplas contendo os dados dos clientes,
+        ordenados pelo ID. Retorna uma lista vazia caso
+        não existam clientes cadastrados.
+    """
 
     inicializar_banco(banco)
 
@@ -48,7 +76,17 @@ def listar_clientes(banco):
 
 
 def buscar_cliente(id_cliente: int, banco):
-    """Busca um cliente pelo seu identificador."""
+    """
+    Busca um cliente pelo seu identificador.
+
+    Args:
+        id_cliente (int): Identificador do cliente.
+        banco: Caminho do arquivo do banco de dados SQLite.
+
+    Returns:
+        tuple ou None: Dados do cliente encontrado ou None
+        caso o cliente não exista.
+    """
 
     inicializar_banco(banco)
 
@@ -63,7 +101,18 @@ def buscar_cliente(id_cliente: int, banco):
 
 
 def atualizar_cliente(id_cliente: int, cliente: Cliente, banco):
-    """Atualiza os dados de um cliente cadastrado."""
+    """
+    Atualiza os dados de um cliente cadastrado.
+
+    Args:
+        id_cliente (int): Identificador do cliente.
+        cliente (Cliente): Objeto contendo os novos dados.
+        banco: Caminho do arquivo do banco de dados SQLite.
+
+    Returns:
+        bool: True se o cliente foi atualizado ou False
+        caso nenhum cliente tenha sido encontrado.
+    """
 
     inicializar_banco(banco)
 
@@ -84,7 +133,17 @@ def atualizar_cliente(id_cliente: int, cliente: Cliente, banco):
 
 
 def excluir_cliente(id_cliente: int, banco):
-    """Exclui um cliente pelo seu identificador."""
+    """
+    Exclui um cliente pelo seu identificador.
+
+    Args:
+        id_cliente (int): Identificador do cliente.
+        banco: Caminho do arquivo do banco de dados SQLite.
+
+    Returns:
+        bool: True se o cliente foi excluído ou False
+        caso nenhum cliente tenha sido encontrado.
+    """
 
     inicializar_banco(banco)
 
