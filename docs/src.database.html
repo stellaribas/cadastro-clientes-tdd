@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module src.database</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title"><a href="src.html" class="white">src</a>.database</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:c%3A%5Cusers%5Cstell%5Cdocuments%5Cuesc%5C7%C2%BA%20semestre%5Cengenharia%20de%20software%5C02.%20trabalhos%5Ctrabalho%2001%5Ccadastro-clientes-tdd%5Csrc%5Cdatabase.py">c:\users\stell\documents\uesc\7º semestre\engenharia de software\02. trabalhos\trabalho 01\cadastro-clientes-tdd\src\database.py</a></td></tr></table>
+    <p><span class="code">Módulo&nbsp;responsável&nbsp;pela&nbsp;persistência&nbsp;dos&nbsp;dados&nbsp;dos&nbsp;clientes.<br>
+&nbsp;<br>
+Utiliza&nbsp;SQLite&nbsp;para&nbsp;realizar&nbsp;as&nbsp;operações&nbsp;de&nbsp;cadastro,<br>
+listagem,&nbsp;busca,&nbsp;atualização&nbsp;e&nbsp;exclusão&nbsp;de&nbsp;clientes.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="sqlite3.html">sqlite3</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-atualizar_cliente"><strong>atualizar_cliente</strong></a>(id_cliente: int, cliente: src.cliente.Cliente, banco)</dt><dd><span class="code">Atualiza&nbsp;os&nbsp;dados&nbsp;de&nbsp;um&nbsp;cliente&nbsp;cadastrado.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;id_cliente&nbsp;(int):&nbsp;Identificador&nbsp;do&nbsp;cliente.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cliente&nbsp;(Cliente):&nbsp;Objeto&nbsp;contendo&nbsp;os&nbsp;novos&nbsp;dados.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;banco:&nbsp;Caminho&nbsp;do&nbsp;arquivo&nbsp;do&nbsp;banco&nbsp;de&nbsp;dados&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bool:&nbsp;True&nbsp;se&nbsp;o&nbsp;cliente&nbsp;foi&nbsp;atualizado&nbsp;ou&nbsp;False<br>
+&nbsp;&nbsp;&nbsp;&nbsp;caso&nbsp;nenhum&nbsp;cliente&nbsp;tenha&nbsp;sido&nbsp;encontrado.</span></dd></dl>
+ <dl><dt><a name="-buscar_cliente"><strong>buscar_cliente</strong></a>(id_cliente: int, banco)</dt><dd><span class="code">Busca&nbsp;um&nbsp;cliente&nbsp;pelo&nbsp;seu&nbsp;identificador.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;id_cliente&nbsp;(int):&nbsp;Identificador&nbsp;do&nbsp;cliente.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;banco:&nbsp;Caminho&nbsp;do&nbsp;arquivo&nbsp;do&nbsp;banco&nbsp;de&nbsp;dados&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tuple&nbsp;ou&nbsp;None:&nbsp;Dados&nbsp;do&nbsp;cliente&nbsp;encontrado&nbsp;ou&nbsp;None<br>
+&nbsp;&nbsp;&nbsp;&nbsp;caso&nbsp;o&nbsp;cliente&nbsp;não&nbsp;exista.</span></dd></dl>
+ <dl><dt><a name="-cadastrar_cliente"><strong>cadastrar_cliente</strong></a>(cliente: src.cliente.Cliente, banco)</dt><dd><span class="code">Cadastra&nbsp;um&nbsp;cliente&nbsp;no&nbsp;banco&nbsp;de&nbsp;dados.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cliente&nbsp;(Cliente):&nbsp;Cliente&nbsp;que&nbsp;será&nbsp;cadastrado.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;banco:&nbsp;Caminho&nbsp;do&nbsp;arquivo&nbsp;do&nbsp;banco&nbsp;de&nbsp;dados&nbsp;SQLite.</span></dd></dl>
+ <dl><dt><a name="-excluir_cliente"><strong>excluir_cliente</strong></a>(id_cliente: int, banco)</dt><dd><span class="code">Exclui&nbsp;um&nbsp;cliente&nbsp;pelo&nbsp;seu&nbsp;identificador.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;id_cliente&nbsp;(int):&nbsp;Identificador&nbsp;do&nbsp;cliente.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;banco:&nbsp;Caminho&nbsp;do&nbsp;arquivo&nbsp;do&nbsp;banco&nbsp;de&nbsp;dados&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;bool:&nbsp;True&nbsp;se&nbsp;o&nbsp;cliente&nbsp;foi&nbsp;excluído&nbsp;ou&nbsp;False<br>
+&nbsp;&nbsp;&nbsp;&nbsp;caso&nbsp;nenhum&nbsp;cliente&nbsp;tenha&nbsp;sido&nbsp;encontrado.</span></dd></dl>
+ <dl><dt><a name="-inicializar_banco"><strong>inicializar_banco</strong></a>(banco)</dt><dd><span class="code">Cria&nbsp;a&nbsp;tabela&nbsp;de&nbsp;clientes&nbsp;caso&nbsp;ela&nbsp;ainda&nbsp;não&nbsp;exista.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;banco:&nbsp;Caminho&nbsp;do&nbsp;arquivo&nbsp;do&nbsp;banco&nbsp;de&nbsp;dados&nbsp;SQLite.</span></dd></dl>
+ <dl><dt><a name="-listar_clientes"><strong>listar_clientes</strong></a>(banco)</dt><dd><span class="code">Retorna&nbsp;todos&nbsp;os&nbsp;clientes&nbsp;cadastrados&nbsp;no&nbsp;banco&nbsp;de&nbsp;dados.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;banco:&nbsp;Caminho&nbsp;do&nbsp;arquivo&nbsp;do&nbsp;banco&nbsp;de&nbsp;dados&nbsp;SQLite.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;list:&nbsp;Lista&nbsp;de&nbsp;tuplas&nbsp;contendo&nbsp;os&nbsp;dados&nbsp;dos&nbsp;clientes,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ordenados&nbsp;pelo&nbsp;ID.&nbsp;Retorna&nbsp;uma&nbsp;lista&nbsp;vazia&nbsp;caso<br>
+&nbsp;&nbsp;&nbsp;&nbsp;não&nbsp;existam&nbsp;clientes&nbsp;cadastrados.</span></dd></dl>
+</td></tr></table>
+</body></html>
