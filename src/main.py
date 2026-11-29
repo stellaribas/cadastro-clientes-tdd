@@ -3,7 +3,8 @@ from src.database import (
     cadastrar_cliente,
     listar_clientes,
     buscar_cliente,
-    atualizar_cliente
+    atualizar_cliente,
+    excluir_cliente
 )
 
 
@@ -105,6 +106,19 @@ def executar_sistema(banco):
 
                 else:
                     print("Cliente não encontrado.")
+
+        elif opcao == "5":
+            print("\n--- Exclusão de cliente ---")
+
+            id_cliente = int(input("Informe o ID do cliente: "))
+
+            resultado = excluir_cliente(id_cliente, banco)
+
+            if resultado:
+                print("Cliente excluído com sucesso!")
+
+            else:
+                print("Cliente não encontrado.")
 
         elif opcao == "0":
             print("Encerrando o sistema...")
