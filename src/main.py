@@ -35,23 +35,38 @@ def exibir_cliente(cliente):
 
 
 def solicitar_id():
-    """Solicita o identificador de um cliente."""
+    """Solicita e valida o identificador de um cliente."""
 
-    return int(input("Informe o ID do cliente: "))
+    try:
+        id_cliente = int(input("Informe o ID do cliente: "))
+
+        if id_cliente <= 0:
+            print("ID inválido.")
+            return None
+
+        return id_cliente
+
+    except ValueError:
+        print("ID inválido.")
+        return None
 
 
 def solicitar_dados_cliente(atualizacao=False):
-    """Solicita os dados de um cliente."""
+    """Solicita e valida os dados de um cliente."""
 
     if atualizacao:
-        nome = input("Novo nome: ")
-        email = input("Novo e-mail: ")
-        telefone = input("Novo telefone: ")
+        nome = input("Novo nome: ").strip()
+        email = input("Novo e-mail: ").strip()
+        telefone = input("Novo telefone: ").strip()
 
     else:
-        nome = input("Nome: ")
-        email = input("E-mail: ")
-        telefone = input("Telefone: ")
+        nome = input("Nome: ").strip()
+        email = input("E-mail: ").strip()
+        telefone = input("Telefone: ").strip()
+
+    if not nome or not email or not telefone:
+        print("Todos os campos são obrigatórios.")
+        return None
 
     return Cliente(nome, email, telefone)
 
@@ -62,6 +77,9 @@ def cadastrar_cliente_interface(banco):
     print("\n--- Cadastro de cliente ---")
 
     cliente = solicitar_dados_cliente()
+
+    if cliente is None:
+        return
 
     cadastrar_cliente(cliente, banco)
 
@@ -90,6 +108,9 @@ def buscar_cliente_interface(banco):
 
     id_cliente = solicitar_id()
 
+    if id_cliente is None:
+        return
+
     cliente = buscar_cliente(id_cliente, banco)
 
     if cliente is None:
@@ -106,6 +127,9 @@ def atualizar_cliente_interface(banco):
 
     id_cliente = solicitar_id()
 
+    if id_cliente is None:
+        return
+
     cliente = buscar_cliente(id_cliente, banco)
 
     if cliente is None:
@@ -113,6 +137,9 @@ def atualizar_cliente_interface(banco):
 
     else:
         novos_dados = solicitar_dados_cliente(atualizacao=True)
+
+        if novos_dados is None:
+            return
 
         resultado = atualizar_cliente(
             id_cliente, novos_dados, banco
@@ -131,6 +158,9 @@ def excluir_cliente_interface(banco):
     print("\n--- Exclusão de cliente ---")
 
     id_cliente = solicitar_id()
+
+    if id_cliente is None:
+        return
 
     resultado = excluir_cliente(id_cliente, banco)
 
@@ -167,3 +197,6 @@ def executar_sistema(banco):
         elif opcao == "0":
             print("Encerrando o sistema...")
             break
+
+        else:
+            print("Opção inválida.")
