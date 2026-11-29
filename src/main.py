@@ -1,3 +1,4 @@
+from pathlib import Path
 from src.cliente import Cliente
 from src.database import (
     cadastrar_cliente,
@@ -200,3 +201,15 @@ def executar_sistema(banco):
 
         else:
             print("Opção inválida.")
+
+
+if __name__ == "__main__":
+    pasta_projeto = Path(__file__).resolve().parent.parent
+
+    pasta_banco = pasta_projeto / "database"
+
+    pasta_banco.mkdir(parents=True, exist_ok=True)
+
+    banco = pasta_banco / "clientes.db"
+
+    executar_sistema(banco)
